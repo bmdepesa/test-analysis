@@ -6,7 +6,10 @@ import os, re, sys, json, collections
 
 ROOT = sys.argv[1]
 T = os.path.join(ROOT, "tests")
+SHEP = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, "shepherd")
+TFP = sys.argv[4] if len(sys.argv) > 4 else os.path.join(ROOT, "tfp-automation")
 MOD = "github.com/rancher/tests/"
+EXTMODS = {"github.com/rancher/shepherd/": "shepherd/", "github.com/rancher/tfp-automation/": "tfp-automation/"}
 
 # ---- constants of external modules (shepherd / tfp-automation are not vendored here) ----
 EXT_CONSTS = {
@@ -35,10 +38,10 @@ SERVICES = [  # keyword regex -> label (looked up in package non-test + test sou
     (r"stackstate", "StackState server"), (r"appco|application-collection|dp\.apps\.rancher", "SUSE AppCo registry creds"),
     (r"\bs3\b|minio", "S3 / S3-compatible bucket"), (r"qase", "Qase TestOps (reporting)"), (r"slack", "Slack webhook"),
     (r"gitrepo", "Git repo (Fleet GitRepo)"), (r"neuvector", "NeuVector chart/images"),
-    (r"elemental", "Elemental operator"), (r"packer", "Packer (image build)"), (r"ansible", "Ansible"), (r"tofu|terraform", "OpenTofu/Terraform"),
+    (r"elemental", "Elemental operator"), (r"packer", "Packer (image build)"), (r"ansible", "Ansible"), (r"terraform", "Terraform"),
 ]
 NOTABLE_IMPORTS = {
-    "github.com/rancher/tfp-automation": "OpenTofu/Terraform via tfp-automation",
+    "github.com/rancher/tfp-automation": "Terraform via tfp-automation (terratest runs the `terraform` binary)",
     "github.com/aws/aws-sdk-go": "AWS SDK (live AWS API access)",
     "github.com/Azure/azure-sdk": "Azure SDK", "cloud.google.com/go": "GCP SDK", "google.golang.org/api": "GCP SDK",
     "github.com/vmware/govmomi": "vSphere API", "golang.org/x/crypto/ssh": "SSH to nodes", "github.com/rancher/shepherd/extensions/ssh": "SSH to nodes",
@@ -57,19 +60,24 @@ NOTABLE_IMPORTS = {
 }
 
 # ---------- index source ----------
-pkgs = {}  # dir(rel to T) -> dict
-for dp, dn, fn in os.walk(T):
-    dn[:] = [d for d in dn if d not in (".git", "testdata", "node_modules")]
-    rel = os.path.relpath(dp, T)
-    gofiles = [f for f in fn if f.endswith(".go")]
-    if not gofiles:
+pkgs = {}  # key -> pkg; key = dir rel to tests/ for the tests module, "shepherd/<dir>" and "tfp-automation/<dir>" for the cloned modules
+for root, prefix in ((T, ""), (SHEP, "shepherd/"), (TFP, "tfp-automation/")):
+    if not os.path.isdir(root):
+        print("WARN: missing", root)
         continue
-    pk = pkgs.setdefault(rel, dict(dir=rel, files={}, consts={}))
-    for f in gofiles:
-        src = open(os.path.join(dp, f), errors="ignore").read()
-        pk["files"][f] = src
-        for m in re.finditer(r'^\s*(?:const\s+)?([A-Za-z_]\w*)\s*(?:string)?\s*=\s*"([^"\n]*)"', src, re.M):
-            pk["consts"].setdefault(m.group(1), m.group(2))
+    for dp, dn, fn in os.walk(root):
+        dn[:] = [d for d in dn if d not in (".git", "testdata", "node_modules", "vendor")]
+        rel = os.path.relpath(dp, root)
+        key = prefix + rel if rel != "." else (prefix.rstrip("/") or ".")
+        gofiles = [f for f in fn if f.endswith(".go")]
+        if not gofiles:
+            continue
+        pk = pkgs.setdefault(key, dict(dir=key, files={}, consts={}))
+        for f in gofiles:
+            src = open(os.path.join(dp, f), errors="ignore").read()
+            pk["files"][f] = src
+            for m in re.finditer(r'^\s*(?:const\s+)?([A-Za-z_]\w*)\s*(?:string)?\s*=\s*"([^"\n]*)"', src, re.M):
+                pk["consts"].setdefault(m.group(1), m.group(2))
 
 IMP_BLOCK = re.compile(r"import \((.*?)\n\)", re.S)
 IMP_LINE = re.compile(r'^\s*(?:([\w.]+)\s+)?"([^"]+)"', re.M)
@@ -90,8 +98,11 @@ def imports(src):
 def local_dir(path):
     if path.startswith(MOD):
         d = path[len(MOD):]
-        # modules actions/ & interoperability/ live under same dir names
         return d if d in pkgs else None
+    for m, pre in EXTMODS.items():
+        if path.startswith(m):
+            d = pre + path[len(m):]
+            return d if d in pkgs else None
     return None
 
 
@@ -101,15 +112,14 @@ def resolve(expr, src_imps, pkgdir):
         return expr.strip('"')
     if "." in expr:
         alias, name = expr.split(".", 1)
-        if (alias, name) in EXT_CONSTS:
-            return EXT_CONSTS[(alias, name)]
-        if name in EXT_BY_NAME:
-            return EXT_BY_NAME[name]
         for a, p in src_imps:
             if a == alias:
                 d = local_dir(p)
                 if d and name in pkgs[d]["consts"]:
-                    return pkgs[d]["consts"][name]
+                    v = pkgs[d]["consts"][name]
+                    return "ENV:" + v if name == "ConfigEnvironmentKey" else v
+        if name in EXT_BY_NAME:
+            return EXT_BY_NAME[name]
         return None
     return pkgs[pkgdir]["consts"].get(expr)
 
@@ -120,7 +130,8 @@ def attrs_of(src, pkgdir):
     a = collections.defaultdict(set)
     for m in re.finditer(r"(?:LoadConfig|LoadObjectFromMap)\(\s*([\w.\"]+)", src):
         v = resolve(m.group(1), imps, pkgdir)
-        a["keys"].add(v if v else f"?{m.group(1)}")
+        if v:
+            a["keys"].add(v)          # unresolved (variable) keys inside generic loaders are ignored
     for m in re.finditer(r"LoadCloudCredential\(\s*providers\.(\w+)", src):
         a["keys"].add(CRED_KEYS.get(m.group(1), f"?cred:{m.group(1)}"))
     for m in re.finditer(r'(?:Getenv|LookupEnv)\(\s*([\w."]+)', src):
@@ -128,7 +139,7 @@ def attrs_of(src, pkgdir):
         a["env"].add(v.replace("ENV:", "") if v and v.startswith("ENV:") else (v or f"?{m.group(1)}"))
     if "ConfigEnvironmentKey" in src:
         a["env"].add("CATTLE_TEST_CONFIG")
-    for m in re.finditer(r'exec\.Command(?:Context)?\((?:ctx,\s*)?"([\w./-]+)"', src):
+    for m in re.finditer(r'(?:exec\.Command(?:Context)?\((?:ctx,\s*)?|\brun\(\s*)"([\w./-]+)"', src):
         a["tools"].add(m.group(1))
     for p, label in NOTABLE_IMPORTS.items():
         if any(i[1].startswith(p) for i in imps):
@@ -143,7 +154,7 @@ def attrs_of(src, pkgdir):
         a["flags"].add("modifies-settings")
     if re.search(r"[Rr]estart[A-Za-z]*\(|rollout|RolloutRestart|WaitForRancherRestart|WaitForRollout", src):
         a["flags"].add("restarts-rancher-or-workload")
-    if re.search(r"AdminPassword", src):
+    if not pkgdir.startswith(("shepherd/", "tfp-automation/")) and re.search(r"AdminPassword", src):
         a["keys"].add("rancher.adminPassword")
     if "LoadPackageDefaults" in src:
         a["flags"].add("package-defaults")
@@ -207,7 +218,7 @@ for d, pk in sorted(pkgs.items()):
                 for v in pkg_attr[dep][k]:
                     helpers[k].add(v)
                     helper_from[(k, v)].add(dep)
-        files.append(dict(file=os.path.relpath(os.path.join(T, d, f), ROOT), dir=d, tags=tags[0] if tags else None, tests=tests,
+        files.append(dict(file=os.path.relpath(os.path.join(T, d, f), ROOT), dir=d, imports=sorted(own["localimps"]), tags=tags[0] if tags else None, tests=tests,
                           own={k: sorted(v) for k, v in own.items() if k != "localimps"},
                           samepkg={k: sorted(v) for k, v in samepkg.items() if k != "localimps"},
                           helpers={k: sorted(v) for k, v in helpers.items()},
@@ -329,7 +340,99 @@ for f in files:
     f["defaults_files"] = sorted(cands)
     f["defaults_required"] = sorted({r for k in cands if k.endswith("aws.yaml") or len(cands) == 1 for r in defaults_by_dir[k]["required_paths"]})
     f["defaults_placeholders"] = sorted({r for k in cands if k.endswith("aws.yaml") or len(cands) == 1 for r in defaults_by_dir[k]["placeholders"]})
-json.dump(dict(files=files, readmes={k: v for k, v in readme_req.items()}, snippets={k: [(a, b[:600]) for a, b in v[:3]] for k, v in snippets.items()}, defaults=defaults,
-               pkg_attr={d: {k: sorted(v) for k, v in a.items() if k != "localimps"} for d, a in pkg_attr.items() if d.startswith(("actions", "interoperability"))}),
+
+# ---------- struct schemas for config keys ----------
+def parse_structs(src):
+    out = {}
+    for m in re.finditer(r"^type\s+(\w+)\s+struct\s*\{", src, re.M):
+        i, depth = m.end(), 1
+        while i < len(src) and depth:
+            depth += {"{": 1, "}": -1}.get(src[i], 0)
+            i += 1
+        body = src[m.end():i - 1]
+        fields = []
+        for line in body.splitlines():
+            line = line.split("//")[0].rstrip()
+            fm = re.match(r"\s*(\w+)\s+([\*\[\]\w.{}]+(?:\[[\w.\*]+\][\w.\*]*)?)\s*(?:`([^`]*)`)?\s*$", line)
+            if not fm:
+                continue
+            tag = fm.group(3) or ""
+            nm = re.search(r'(?:yaml|json):"([^",]+)', tag)
+            fields.append(dict(go=fm.group(1), type=fm.group(2), name=nm.group(1) if nm else fm.group(1),
+                               omitempty="omitempty" in tag, default=(re.search(r'default:"([^"]*)"', tag) or [None, None])[1]))
+        out[m.group(1)] = fields
+    return out
+
+structs = {}
+for d, pk in pkgs.items():
+    for f, src in pk["files"].items():
+        if f.endswith("_test.go"):
+            continue
+        for n, fl in parse_structs(src).items():
+            structs[(d, n)] = fl
+
+CALL = re.compile(r"(?:LoadConfig|LoadObjectFromMap)\(\s*([\w.\"]+)\s*,([^;\n]*)\)")
+def find_type(src, var):
+    ident = re.split(r"[.&*]", var.strip().lstrip("&*"))[-1]
+    if not ident or not re.fullmatch(r"\w+", ident):
+        return None
+    for rx in (r"var\s+%s\s+\*?([\w.]+)", r"\b%s\s*:?=\s*new\(([\w.]+)\)", r"\b%s\s*:?=\s*&?([\w.]+)\{", r"\b%s\s+\*?([\w.]+)\s*(?:$|`|,|\))"):
+        m = re.search(rx % re.escape(ident), src, re.M)
+        if m and m.group(1) not in ("string", "map", "int", "bool", "interface"):
+            return m.group(1)
+    return None
+
+key_types = collections.defaultdict(set)   # key -> {(pkgdir, StructName)}
+for d, pk in pkgs.items():
+    for f, src in pk["files"].items():
+        imps = imports(src)
+        for m in CALL.finditer(src):
+            key = resolve(m.group(1), imps, d)
+            if not key or key.startswith("ENV:"):
+                continue
+            args = [a.strip() for a in m.group(2).split(",")]
+            t = find_type(src, args[-1]) if args else None
+            if not t:
+                continue
+            if "." in t:
+                alias, name = t.split(".", 1)
+                tgt = next((local_dir(p) for a, p in imps if a == alias), None)
+            else:
+                alias, name, tgt = None, t, d
+            if tgt and (tgt, name) in structs:
+                key_types[key].add((tgt, name))
+
+def expand(tgt, name, depth, seen=()):
+    """flatten struct into [(path, type, optional, default)] up to depth"""
+    rows = []
+    for fl in structs.get((tgt, name), []):
+        t = fl["type"].lstrip("*").replace("[]", "")
+        row = dict(path=fl["name"], type=fl["type"], optional=fl["omitempty"] or fl["default"] is not None, default=fl["default"])
+        rows.append(row)
+        if depth > 0 and (tgt, t) not in seen and (tgt, t) in structs:
+            for sub in expand(tgt, t, depth - 1, seen + ((tgt, name),)):
+                rows.append(dict(sub, path=fl["name"] + "." + sub["path"]))
+        elif depth > 0 and "." in t:
+            alias, nm = t.split(".", 1)
+            # resolve alias via any file in this package
+            for f2, src2 in pkgs[tgt]["files"].items():
+                tg2 = next((local_dir(p) for a, p in imports(src2) if a == alias), None)
+                if tg2:
+                    if (tg2, nm) in structs and (tg2, nm) not in seen:
+                        for sub in expand(tg2, nm, depth - 1, seen + ((tgt, name),)):
+                            rows.append(dict(sub, path=fl["name"] + "." + sub["path"]))
+                    break
+    return rows
+
+schemas = {}
+for key, ts in key_types.items():
+    if key.startswith("?"):
+        continue
+    definers = {d for d, pk in pkgs.items() if any(v == key and re.search(r"Key$", n) for n, v in pk["consts"].items())}
+    ordered = sorted(ts, key=lambda t: (t[0] not in definers, t))
+    schemas[key] = [dict(struct=f"{tgt}.{name}", fields=expand(tgt, name, 2)) for tgt, name in ordered]
+
+json.dump(dict(schemas=schemas, files=files, readmes={k: v for k, v in readme_req.items()}, snippets={k: [(a, b[:600]) for a, b in v[:3]] for k, v in snippets.items()}, defaults=defaults,
+               pkg_attr={d: {k: sorted(v) for k, v in a.items() if k != "localimps"} for d, a in pkg_attr.items() if d.startswith(("actions", "interoperability", "shepherd/", "tfp-automation/"))}),
           open(sys.argv[2], "w"), indent=1)
 print(len(files), "test files;", sum(len(f["tests"]) for f in files), "test funcs;", len(defaults), "defaults files;", len(readme_req), "readmes")

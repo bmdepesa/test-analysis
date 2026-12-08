@@ -29,11 +29,12 @@ Regenerate: `python3 test-analysis/scripts/build_analysis.py <repo-root> test-an
 
 | File | Purpose |
 |---|---|
-| `test-run-requirements.md/.json` | Inputs, config keys, env vars, tools, services, build tags and defaults each backend e2e test in `tests/` needs, with run profiles P0–P3 and a per-package listing |
+| `test-run-requirements.md/.json` | Inputs, config keys, env vars, tools, services, build tags and defaults each backend e2e test in `tests/` needs, with run profiles P0–P3 and a per-package listing. Built from the `tests/` sources plus the cloned `shepherd/` and `tfp-automation/` repos, so config keys, field defaults, env vars and binaries are exact |
+| `test-run-requirements-config-schema.md` | Field-level schema (types, defaults, `<required>` markers) of each `CATTLE_TEST_CONFIG` key, taken from the shepherd and tfp-automation structs |
 
 Regenerate (read-only analysis, nothing in `tests/` or `rancher/` is modified):
 
 ```bash
-python3 test-analysis/scripts/extract_requirements.py . /tmp/requirements_raw.json
+python3 test-analysis/scripts/extract_requirements.py . /tmp/requirements_raw.json shepherd tfp-automation
 python3 test-analysis/scripts/build_requirements_md.py . /tmp/requirements_raw.json test-analysis
 ```

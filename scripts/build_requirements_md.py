@@ -13,7 +13,7 @@ KEY_DOC = {
  "clusterConfig": ("Downstream cluster definition used by provisioning/RBAC/workload helpers.", "provider, nodeProvider, kubernetesVersion, cni, machinePools[], advanced settings"),
  "provisioningInput": ("Legacy provisioning test matrix (providers, CNIs, k8s versions, node roles).", "rke2KubernetesVersion, k3sKubernetesVersion, cni, providers, nodeProviders, machinePools"),
  "logging": ("Test logger level.", "level"),
- "terraform": ("OpenTofu/Terraform module settings (tfp-automation) for custom/airgap/proxy/IPv6 clusters and Rancher HA setup.", "provider, module, cni, resourcePrefix, privateKeyPath, awsCredentials, awsConfig, standalone/*, ..."),
+ "terraform": ("Terraform settings (tfp-automation) for custom/airgap/proxy/IPv6 clusters, auth-provider setup and Rancher HA.", "provider, module, cni, resourcePrefix, privateKeyPath, awsCredentials, awsConfig, standalone/*, ..."),
  "awsCredentials": ("AWS cloud credential for node-driver clusters.", "accessKey, secretKey, defaultRegion"),
  "azureCredentials": ("Azure cloud credential.", "clientId, clientSecret, subscriptionId, environment"),
  "googleCredentials": ("GCP cloud credential.", "authEncodedJson"),
@@ -28,7 +28,17 @@ KEY_DOC = {
  "harvesterMachineConfigs": ("Harvester machine pool templates.", "harvesterMachineConfig[]"),
  "vmwarevsphereMachineConfigs": ("vSphere machine pool templates.", "vmwarevsphereMachineConfig[]"),
  "awsEC2Configs": ("EC2 instances created directly by tests (custom clusters, registries, bastion hosts).", "awsAccessKeyID, awsSecretAccessKey, awsEC2Config[] (awsAMI, awsSSHKeyName, awsSecurityGroups, awsUser, ...)"),
- "externalNodeConfig": ("Pre-provisioned/external nodes for custom clusters.", "node list with IPs and SSH details"),
+ "externalNodes": ("Pre-provisioned/external nodes for custom clusters (shepherd `pkg/nodes`).", "nodes[] with IPs and SSH details"),
+ "terratest": ("Terraform test run settings (tfp-automation): node pools, provisioning, snapshots, `pathToRepo`.", "pathToRepo, kubernetesVersion, nodepools, ..."),
+ "tfexec": ("Terraform exec client settings (shepherd).", ""),
+ "k3d": ("k3d local cluster settings (shepherd).", ""),
+ "harvester": ("Harvester client settings (shepherd).", ""),
+ "flags": ("Environment flags that gate tests (shepherd `pkg/environmentflag`).", ""),
+ "corralPackages": ("Corral package images and options.", ""),
+ "corralConfigs": ("Corral configuration variables.", ""),
+ "openLDAP": ("OpenLDAP server settings (shepherd `clients/rancher/auth/openldap`).", ""),
+ "activeDirectory": ("Active Directory server settings (shepherd).", ""),
+ "alibabaCredentials": ("Alibaba cloud credential.", ""),
  "sshPath": ("Location of SSH keys used to reach nodes.", "sshPath"),
  "scalingInput": ("Node scaling parameters.", "nodePools, machinePools, hosted cluster scaling options"),
  "upgradeInput": ("Kubernetes upgrade targets.", "clusters[] (name, versionToUpgrade, isLatestVersion)"),
@@ -61,7 +71,7 @@ KEY_DOC = {
  "testCases": ("Qase test case mapping.", "..."),
 }
 BASELINE = {"rancher", "logging"}
-CLOUD_KEYS = {"terraform", "awsEC2Configs", "externalNodeConfig", "capipnp", "aksClusterConfig", "eksClusterConfig", "gkeClusterConfig"}
+CLOUD_KEYS = {"terraform", "terratest", "awsEC2Configs", "externalNodes", "capipnp", "aksClusterConfig", "eksClusterConfig", "gkeClusterConfig"}
 def is_cloud_key(k): return k in CLOUD_KEYS or k.endswith("Credentials") or k.endswith("MachineConfigs")
 PROFILE = {0: "P0 Rancher only", 1: "P1 + existing cluster", 2: "P2 + extra config/service", 3: "P3 + cloud infrastructure"}
 
@@ -136,7 +146,7 @@ for f in files:
         if t.get("readme"): rd = U(rd, t["readme"]["required"])
     rd_txt = " ".join(rd).lower()
     cloud_strong = any(is_cloud_key(k) for k in keys_d) or any("Credentials" in r or r.startswith("awsCredentials") for r in f["defaults_required"]) \
-        or bool(re.search(r"cloud credential|machine config|terraform|tfp", rd_txt)) or any("OpenTofu" in x or "Terraform" in x or "EC2" in x or "corral" in x for x in libs)
+        or bool(re.search(r"cloud credential|machine config|terraform|tfp", rd_txt)) or any("Terraform" in x or "EC2" in x or "corral" in x for x in libs)
     cloud_weak = (not cloud_strong) and any(is_cloud_key(k) for k in keys_h)
     cloud = cloud_strong
     extra = [k for k in keys_d + keys_h if k not in GENERIC and not is_cloud_key(k) and k not in ("rancher.adminPassword",)] + (["rancher.adminPassword"] if "rancher.adminPassword" in keys_d else [])
@@ -173,11 +183,11 @@ A("# Inputs and configuration required to run the backend e2e tests")
 A("")
 A("Scope: the Go end-to-end tests in `tests/` (287 test files, 1,508 test functions). `rancher/tests/` is not covered here.")
 A("")
-A("**How this was produced.** The listing comes from static analysis of the test code, the helper packages in `tests/actions` and `tests/interoperability`, the 97 READMEs and the 42 `defaults/*.yaml` files. Nothing was run, and no test or source file was changed. "
+A("**How this was produced.** The listing comes from static analysis of the test code, the helper packages in `tests/actions` and `tests/interoperability`, the **shepherd** and **tfp-automation** repositories, the 97 READMEs and the 42 `defaults/*.yaml` files. Nothing was run, and no test or source file was changed. "
   "Treat it as a map to verify, not a guarantee. The main limits are:")
 A("")
 A("- Helper packages are followed **one level deep**. Deeper helpers (for example provider-specific machine configs) are covered by the README and defaults-file requirements, not by code tracing.")
-A("- Config keys that only appear as string literals inside shepherd (an external module not available here) are not detected. The `rancher` block is always required (see [Baseline](#2-baseline-needed-by-every-test)).")
+A("- **shepherd** (`shepherd/`) and **tfp-automation** (`tfp-automation/`) at their local clones are now part of the analysis: their config constants, structs, environment variables and binaries are resolved from source. Behaviour that depends on their runtime state (for example registry lookups) is described but not executed.")
 A("- Provider-conditional config (for example `awsMachineConfigs` only when `clusterConfig.provider: aws`) is shown as required if any code path loads it.")
 A("- Service names come from keyword matches in the test package, so false positives are possible.")
 A("")
@@ -219,11 +229,17 @@ A("```yaml")
 A("rancher:")
 A('  host: "rancher.example.com"        # required')
 A('  adminToken: "token-xxxxx:yyyy"     # required (admin API token)')
-A("  insecure: true                     # optional: skip TLS verification (self-signed)")
-A("  cleanup: true                      # optional: delete created resources at the end")
-A('  clusterName: "downstream-name"     # required by tests that use an existing cluster (see P1)')
-A('  adminPassword: "..."               # required by 6+ files that log in as admin (user/login flows)')
+A("  insecure: true                     # default true: skip TLS verification")
+A("  cleanup: true                      # default true: delete created resources at the end")
+A('  clusterName: "downstream-name"     # default "": required by tests that use an existing cluster (P1)')
+A('  adminPassword: "..."               # default "": needed by tests that log in as the admin user')
+A('  caFile: ""                         # default "": CA bundle file for a private CA')
+A('  caCerts: ""                        # default "": inline CA certificates')
+A('  shellImage: ""                     # default "": override shell image (tests that use it)')
+A("  rancherCLI: false                  # default false: set true to enable the legacy `rancher` CLI suite")
 A("```")
+A("")
+A("Fields and defaults above are taken from `shepherd/clients/rancher/config.go` (`Config`). Shepherd loads the file with `config.LoadConfig`, applies `default:` tags and logs (does not fail) if the file or a key is missing, so a missing `rancher` block shows up later as a connection error.")
 A("")
 A("Also needed everywhere: Go toolchain (module requires Go 1.27), network access from the test runner to the Rancher host, and `gotestsum` if you use the documented commands.")
 A("")
@@ -238,7 +254,7 @@ A("|---|---|---|---|")
 rules = {0: "Only `rancher.host` and `rancher.adminToken`. The suite creates what it needs on the Rancher server (users, projects, roles, settings).",
          1: "Also needs a **downstream or local cluster that already exists** (`rancher.clusterName`).",
          2: "Also needs extra config blocks, env vars, binaries or an **external service** (LDAP/AD/Keycloak, S3, registries, StackState, Harvester, Fleet git repo, ...).",
-         3: "Also needs **cloud credentials / machine configs / Terraform-OpenTofu / EC2 instances**: the test provisions real infrastructure."}
+         3: "Also needs **cloud credentials / machine configs / Terraform / EC2 instances**: the test provisions real infrastructure."}
 for p in range(4):
     A(f"| **{PROFILE[p]}** | {rules[p]} | {by_prof.get(p,0)} | {funcs_by_prof.get(p,0)} |")
 A("")
@@ -265,28 +281,32 @@ for g in sorted(grp):
 A("")
 
 # 4
+schemas = j.get("schemas", {})
 A("## 4. Configuration key reference")
 A("")
-A("Top-level keys in the `CATTLE_TEST_CONFIG` file. *Used by* counts test files that load the key in their own package or direct helpers (one level). Where the key's README example exists, it is shown.")
+A("Top-level keys in the `CATTLE_TEST_CONFIG` file. Field lists come from the Go config structs in this repo, **shepherd** and **tfp-automation** (the latter two now read from their local clones). "
+  "Full field tables, including nested fields, are in the companion file [`test-run-requirements-config-schema.md`](test-run-requirements-config-schema.md). "
+  "*Used by* counts test files that load the key in their own package or in a directly imported package (one level).")
 A("")
 kuse = collections.Counter(); khelp = collections.Counter()
 for f in files:
     for k in f["synth"]["keys_direct"]: kuse[k] += 1
     for k in f["synth"]["keys_helper"]: khelp[k] += 1
-allkeys = sorted(set(kuse) | set(khelp) | set(KEY_DOC), key=lambda k: (-(kuse[k] + khelp[k]), k))
-A("| Key | Purpose | Notable fields | Used by (direct / via helpers) | README example |")
+allkeys = sorted(set(kuse) | set(khelp) | set(schemas), key=lambda k: (-(kuse[k] + khelp[k]), k))
+allkeys = [k for k in allkeys if not k.startswith("?") and k != "rancher.adminPassword"]
+A("| Key | Purpose | Go type | Top-level fields | Used by (own pkg / via imports) |")
 A("|---|---|---|---|---|")
-ex_dirs = {}
-for k, v in snippets.items():
-    ex_dirs[k] = v[0][0]
 for k in allkeys:
-    doc = KEY_DOC.get(k, ("(undocumented in this analysis)", ""))
-    ex = f"`{ex_dirs[k]}`" if k in ex_dirs else "—"
-    if k.startswith("?"): doc = ("Unresolved constant (key defined in an external module).", "")
-    A(f"| `{k}` | {doc[0]} | {doc[1]} | {kuse[k]} / {khelp[k]} | {ex} |")
+    doc = KEY_DOC.get(k, ("", ""))
+    sc = schemas.get(k, [])
+    types = "<br>".join(f"`{x['struct']}`" for x in sc[:2]) or "—"
+    top = []
+    for x in sc[:1]:
+        top = [fl["path"] for fl in x["fields"] if "." not in fl["path"]]
+    fields = ", ".join(f"`{t}`" for t in top[:10]) + (f" …+{len(top)-10}" if len(top) > 10 else "") if top else (doc[1] or "—")
+    A(f"| `{k}` | {doc[0] or '—'} | {types} | {fields} | {kuse[k]} / {khelp[k]} |")
 A("")
-A("Provider/IdP blocks documented only in READMEs (loaded by shepherd or via helper code that this analysis can't resolve): " +
-  ", ".join(f"`{k}`" for k in ("openLDAP", "activeDirectory", "keycloaksaml", "keycloakoidc", "genericsaml", "mirrors", "terratest", "corralPackages", "configs")) + ". See the READMEs listed per package in section 10.")
+A("`rancher.adminPassword` is read by the 6+ files that log in as the admin user; it is a field of the `rancher` block.")
 A("")
 
 # 5
@@ -295,18 +315,33 @@ A("")
 envs = collections.defaultdict(set)
 for f in files:
     for e in f["synth"]["env"]: envs[e].add(f["file"])
-A("| Variable | Needed by | Purpose (as far as code shows) |")
+A("| Variable | Needed by | Purpose / behaviour when unset |")
 A("|---|---|---|")
-A("| `CATTLE_TEST_CONFIG` | all suites | Path to the YAML config file |")
+A("| `CATTLE_TEST_CONFIG` | all suites | Path to the YAML config file. If unset, shepherd logs `No config file path provided` and loads an empty config. |")
+A("| `QASE_AUTOMATION_TOKEN`, `QASE_SCHEMA_PREFIX`, `QASE_TEST_RUN_ID`, `QASE_PROJECT_ID`, `QASE_TEST_RUN_COMPLETE` | most provisioning/certificates/snapshot suites (via `actions/qase`) | **Optional.** Qase TestOps reporting. `UpdateSchemaParameters` logs a warning and skips when `QASE_SCHEMA_PREFIX` is empty. Not counted in the run profiles. |")
 PURP = {"REGISTRY": "private registry host", "REGISTRY_USER": "registry user", "REGISTRY_PASSWORD": "registry password", "APPCO_USERNAME": "SUSE AppCo registry user",
         "APPCO_ACCESS_TOKEN": "SUSE AppCo access token", "KUBECONFIG": "kubeconfig path", "PEM_FILE": "SSH private key file", "PUBLIC_IP": "node public IP", "PRIVATE_IP": "node private IP",
-        "RKE_VERSION": "RKE version", "GOPATH": "Go workspace", "HA_HOST": "Rancher HA host", "HA_TOKEN": "Rancher HA token", "ADMIN_PASSWORD": "admin password",
-        "RANCHER_VERSION": "Rancher version", "RANCHER_VERSION_TO_UPGRADE": "target Rancher version", "SLACK_WEBHOOK": "reporting webhook", "QASE_CUSTOM_FIELD_FILTER": "Qase filter"}
-A("| `QASE_AUTOMATION_TOKEN`, `QASE_SCHEMA_PREFIX`, `QASE_TEST_RUN_ID`, `QASE_PROJECT_ID`, `QASE_TEST_RUN_COMPLETE` | most provisioning/certificates/snapshot suites (via `actions/qase`) | **Optional.** Qase TestOps reporting. `UpdateSchemaParameters` logs a warning and skips when `QASE_SCHEMA_PREFIX` is empty. Not counted in the run profiles. |")
+        "RKE_VERSION": "RKE version"}
+SHEP_ENV = {
+ "RANCHER2_PROVIDER_VERSION": ("tfp-automation", "Pins the rancher2 Terraform provider version. **Optional.** If unset, the version is taken from `terraform.providerVersion(s)` in the config, then resolved automatically from the Terraform registry (or a local mirror) based on the Rancher server version, so the runner needs network access to `registry.terraform.io` unless a mirror is configured (`TF_CLI_CONFIG_FILE` / `~/.terraformrc`)."),
+ "CLOUD_PROVIDER_VERSION": ("tfp-automation", "Version constraint written into the cloud provider block of generated Terraform (aws/azure/harvester/vsphere/...). Not validated; an empty value is passed through unchanged."),
+ "LOCALS_PROVIDER_VERSION": ("tfp-automation", "Version constraint for the Terraform `local` provider in generated modules."),
+ "KUBERNETES_PROVIDER_VERSION": ("tfp-automation", "Version constraint for the Terraform `kubernetes` provider."),
+ "TF_CLI_CONFIG_FILE": ("tfp-automation", "Optional Terraform CLI config (provider mirror) used when resolving the rancher2 provider."),
+ "RANCHER_CLIENT_DEBUG": ("shepherd", "`true` enables verbose Rancher API client logging. Optional."),
+ "DISABLE_PROTOBUF": ("shepherd", "`true` disables protobuf encoding in the wrangler client. Optional."),
+ "CATTLE_SYNC_ONLY_CHANGED_OBJECTS": ("shepherd", "Controls whether controllers re-sync only changed objects. Optional."),
+ "JOB_NAME": ("tfp-automation reporting", "CI job name used in reports. Optional."), "BUILD_NUMBER": ("tfp-automation reporting", "CI build number. Optional."),
+ "HISTORICAL_RETENTION_DAYS": ("tfp-automation reporting", "Report retention. Optional."), "GOPATH": ("tfp-automation / actions", "Used to locate repo paths (e.g. scripts, SSH keys)."),
+}
 for e in sorted(envs):
+    if e in SHEP_ENV: continue
     A(f"| `{e}` | {', '.join(code(os.path.relpath(x, 'tests')) for x in sorted(envs[e])[:3])}{' …' if len(envs[e])>3 else ''} | {PURP.get(e,'')} |")
+for e, (who, txt) in SHEP_ENV.items():
+    use = sum(1 for f in files if e in f["synth"]["env"])
+    A(f"| `{e}` | via {who}{f' ({use} test files import it)' if use else ''} | {txt} |")
 A("")
-A("Other variables appear only in pipeline code/scripts outside the test packages (e.g. `HA_HOST`, `HA_TOKEN`, `RANCHER_VERSION`, `SLACK_WEBHOOK`, `GITHUB_STEP_SUMMARY`) and are needed by pipeline helpers, not by the validation suites.")
+A("Variables used only by CI pipeline code (for example `GITHUB_*`, `SLACK_WEBHOOK`, `HA_HOST`, `HA_TOKEN`, `RANCHER_VERSION`) are not needed by the validation suites themselves.")
 A("")
 
 # 6
@@ -317,13 +352,27 @@ for f in files:
     for t in f["synth"]["tools"]: tools[t].add(f["file"])
     for t in f["synth"]["services"]: svcs[t].add(f["file"])
     for t in f["synth"]["libs"]: libs[t].add(f["file"])
-A("### Binaries invoked by test code")
+A("### Binaries that must be on `PATH` (verified in test, shepherd and tfp-automation code)")
 A("")
-A("| Binary | Files |")
-A("|---|---|")
-for t in sorted(tools): A(f"| `{t}` | {len(tools[t])} |")
+A("| Binary | Invoked by | Needed for | Test files that reach it |")
+A("|---|---|---|---|")
+tf_n = len([1 for f in files if any("Terraform via tfp" in x for x in f["synth"]["libs"])])
+def nimp(sub): return len([1 for f in files if any(sub in x for x in f.get("imports", []))])
+TOOLS = [
+ ("terraform", "tfp-automation (via gruntwork terratest `terraform.InitAndApply…`; the repo never references `tofu`)", "Tests that build Terraform modules: custom/airgap/proxy/IPv6 clusters, auth-provider and RBAC setup via Terraform, Rancher HA", f"{tf_n} (via tfp-automation import)"),
+ ("tofu", "`tests/interoperability/qainfraautomation` (`tofu init/apply/show`)", "QA infra automation (AWS/Harvester/Linode provisioning; Rancher HA install, NeuVector hardened)", f"{nimp('interoperability/qainfraautomation')} (direct import)"),
+ ("ansible-playbook, ssh-add", "`tests/interoperability/qainfraautomation`", "Same as above", f"{nimp('interoperability/qainfraautomation')} (direct import)"),
+ ("helm_v3", "shepherd `clients/helm` (binary name is hard-coded as `helm_v3`, not `helm`)", "Helm operations in `actions/kubeapi/helm` and shepherd chart helpers", f"{nimp('actions/kubeapi/helm')} import `actions/kubeapi/helm` directly"),
+ ("k3d", "shepherd `clients/k3d`", "Local k3d cluster creation (only suites using the k3d client)", "—"),
+ ("corral, git, make", "shepherd `clients/corral`", "Corral standalone suite (clones and builds `corral-packages`)", len(tools.get("corral", []))),
+ ("rancher (CLI)", "shepherd `clients/ranchercli`, `actions/cli`", "CLI suites; the binary must already be installed, tests neither download nor pin it", len(tools.get("rancher", []))),
+ ("kubectl", "`tests/actions`, tfp-automation (GKE ingress helper, `google-cloud-sdk/bin` on PATH)", "Suites running kubectl locally", len(tools.get("kubectl", []))),
+ ("sh, base64", "`tests/actions` helpers", "Shell-outs in node/registry helpers", len(tools.get("sh", []))),
+ ("packer", "`validation/recurring/imageupdater` (a tool, not a test)", "Image building for the recurring image updater", "0 tests"),
+]
+for t in TOOLS: A(f"| `{t[0]}` | {t[1]} | {t[2]} | {t[3]} |")
 A("")
-A("`ansible-playbook`, `packer` and `kubectl` are invoked from `interoperability/` and `actions/` helpers; OpenTofu/Terraform is driven through the `tfp-automation` Go module, which shells out to `tofu`/`terraform` (not visible in this tree). Treat `tofu` as required for every test marked with the OpenTofu/Terraform library below.")
+A("Also needed by tfp-automation runs: a **local checkout of the tfp-automation repo** (`terratest.pathToRepo`), because scripts such as `framework/set/resources/registries/rke2/init-server.sh` and `pipeline/scripts/build_qase_reporter.sh` are read from it, and, for `clusterConfig.pathToRepo`, a local checkout of the tests repo. The `tofu`-based qainfra module code is embedded at build time (no checkout needed).")
 A("")
 A("### Libraries that imply a live external system")
 A("")
@@ -331,12 +380,18 @@ A("| What the code uses (in the test file or its own package) | Files |")
 A("|---|---|")
 for t in sorted(libs, key=lambda x: -len(libs[x])): A(f"| {t} | {len(libs[t])} |")
 A("")
-A("### External services (keyword-matched, direct only)")
+A("### External services (keyword-matched, direct only; false positives possible)")
 A("")
 A("| Service | Files | Examples |")
 A("|---|---|---|")
 for t in sorted(svcs, key=lambda x: -len(svcs[x])):
     A(f"| {t} | {len(svcs[t])} | {', '.join(code(os.path.relpath(x, 'tests/validation')) for x in sorted(svcs[t])[:2])} |")
+A("")
+A("### What tfp-automation needs beyond the config")
+A("")
+A("- Network access to `registry.terraform.io` (or a provider mirror) to download the `rancher2` and cloud providers.")
+A("- SSH key files at `terraform.privateKeyPath` (and `windowsPrivateKeyPath` for Windows nodes) readable by the runner.")
+A("- Cloud credentials under `terraform.<provider>Credentials` and infrastructure identifiers under `terraform.<provider>Config` (VPC, subnet, security groups, AMI, Route53 zone, ...); see the schema file for the exact field names. Note that the Terraform block uses different field names than the top-level `awsCredentials` block (`awsAccessKey`/`awsSecretKey` vs `accessKey`/`secretKey`).")
 A("")
 
 # 7
@@ -452,7 +507,7 @@ A(f"2. **{by_prof.get(3,0)} files ({funcs_by_prof.get(3,0)} tests) provision rea
 A(f"   ({weak} further files are P2 only because helpers *can* load cloud config; some of them may in practice need cloud credentials.)")
 A("3. **Placeholders are not blocking.** Only `<required>` fails fast; `<HB_*>` placeholders just warn, so a test can start and fail late with a confusing literal value. A summary of the unresolved placeholders at startup would shorten triage.")
 A("4. **Config is spread over 97 READMEs and two mechanisms** (README YAML plus defaults files plus Secrets Manager). There is no single list of keys per test. This document's section 4 and 10 are a first draft of one.")
-A("5. **Some config is only visible in external modules** (shepherd and tfp-automation), e.g. the `rancher` block's full field list and the `terraform` block. Cloning or vendoring them is needed to produce a complete schema.")
+A("5. **Two different Terraform-style tools are required.** tfp-automation runs `terraform`, and `interoperability/qainfraautomation` runs `tofu` plus Ansible. Standardising on one would remove an install requirement. tfp-automation also needs a local checkout of itself (`terratest.pathToRepo`) because it reads scripts from the repo tree.")
 A("6. **Several suites mutate shared state** (section 9) and must be run alone. Surfacing this per suite would help quality teams schedule them.")
 A("7. **Build-tag expressions are complex** (e.g. `(validation || infra.any || cluster.any || extended) && !sanity && !stress`). A table of which tag selects which tests would avoid trial and error.")
 A("")
@@ -471,3 +526,35 @@ json.dump([dict(file=f["file"], tests=[t["name"] for t in f["tests"]], build_tag
                 state_changes=f["synth"]["state"], defaults_files=f["defaults_files"], defaults_required=f["defaults_required"], readme_required=f["synth"]["readme_required"])
            for f in files], open(os.path.join(OUT, "test-run-requirements.json"), "w"), indent=1)
 print("profiles", dict(by_prof), "funcs", dict(funcs_by_prof))
+
+# ---------------- config schema appendix ----------------
+users = collections.defaultdict(set)
+for f in files:
+    for k in f["synth"]["keys_direct"] + f["synth"]["keys_helper"]:
+        users[k].add(os.path.dirname(os.path.relpath(f["file"], "tests")))
+req_by_key = collections.defaultdict(set)
+for d in defaults:
+    for r in d["required_paths"]:
+        req_by_key[r.split(".")[0]].add(r)
+S = ["# Config schema for `CATTLE_TEST_CONFIG`", "",
+     "Generated from the Go config structs in `tests/`, `shepherd/` and `tfp-automation/`. Each section is one top-level key of the test config YAML. "
+     "Nested structs are expanded to two levels. Companion to [`test-run-requirements.md`](test-run-requirements.md).", "",
+     "How to read the columns:", "",
+     "- **Default**: value from the struct's `default:` tag (applied by shepherd when the field is absent).",
+     "- **omitempty**: field is optional in serialisation. This is a hint, not proof that the test works without it. Fields with no default and no omitempty are *probably* needed when the key is used.",
+     "- **Required by defaults**: `<required>` placeholders in the `defaults/*.yaml` files, which `VerifyCattleConfig` enforces.", ""]
+for k in sorted(schemas, key=lambda x: (-len(users.get(x, [])), x)):
+    for sc in schemas[k]:
+        S.append(f"## `{k}`")
+        S.append("")
+        S.append(f"Go type: `{sc['struct']}` · loaded by test packages: {len(users.get(k, []))}" + (f" (e.g. {', '.join('`'+x+'`' for x in sorted(users[k])[:4])})" if users.get(k) else ""))
+        if req_by_key.get(k):
+            S.append("")
+            S.append("Required by defaults files: " + ", ".join(f"`{x}`" for x in sorted(req_by_key[k])[:12]) + (" …" if len(req_by_key[k]) > 12 else ""))
+        S.append("")
+        S.append("| Field | Type | Default | omitempty |")
+        S.append("|---|---|---|---|")
+        for fl in sc["fields"]:
+            S.append(f"| `{fl['path']}` | `{fl['type']}` | {('`'+fl['default']+'`') if fl['default'] not in (None, '') else ('`\"\"`' if fl['default'] == '' else '')} | {'yes' if fl['optional'] and fl['default'] is None else ''} |")
+        S.append("")
+open(os.path.join(OUT, "test-run-requirements-config-schema.md"), "w").write("\n".join(S))

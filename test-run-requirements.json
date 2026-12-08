@@ -25,7 +25,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -51,7 +53,9 @@
   "minimal_tags": "(none \u2014 runs with plain `go test`)",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -86,7 +90,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -136,7 +142,9 @@
    "activeDirectoryAuthInput",
    "openLdapAuthInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -170,7 +178,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -221,9 +231,10 @@
    "azureMachineConfigs",
    "capipnp",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
+   "rancher",
    "sshPath",
    "terraform",
    "vmwarevsphereMachineConfigs"
@@ -235,6 +246,7 @@
   "needs_existing_cluster": true,
   "cloud": false,
   "state_changes": [
+   "toggles feature flags",
    "modifies Rancher settings"
   ],
   "defaults_files": [],
@@ -275,9 +287,10 @@
    "azureMachineConfigs",
    "capipnp",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
+   "rancher",
    "sshPath",
    "terraform",
    "vmwarevsphereMachineConfigs"
@@ -289,6 +302,7 @@
   "needs_existing_cluster": true,
   "cloud": false,
   "state_changes": [
+   "toggles feature flags",
    "modifies Rancher settings"
   ],
   "defaults_files": [],
@@ -305,7 +319,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -338,14 +354,18 @@
   "config_keys_direct": [
    "rancher.adminPassword"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": false,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -365,7 +385,16 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
-   "metaProxyInput"
+   "alibabaCredentials",
+   "awsCredentials",
+   "azureCredentials",
+   "digitalOceanCredentials",
+   "googleCredentials",
+   "harvesterCredentials",
+   "linodeCredentials",
+   "metaProxyInput",
+   "rancher",
+   "vmwarevsphereCredentials"
   ],
   "env": [],
   "binaries": [],
@@ -400,7 +429,16 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
-   "metaProxyInput"
+   "alibabaCredentials",
+   "awsCredentials",
+   "azureCredentials",
+   "digitalOceanCredentials",
+   "googleCredentials",
+   "harvesterCredentials",
+   "linodeCredentials",
+   "metaProxyInput",
+   "rancher",
+   "vmwarevsphereCredentials"
   ],
   "env": [],
   "binaries": [],
@@ -439,7 +477,16 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
-   "metaProxyInput"
+   "alibabaCredentials",
+   "awsCredentials",
+   "azureCredentials",
+   "digitalOceanCredentials",
+   "googleCredentials",
+   "harvesterCredentials",
+   "linodeCredentials",
+   "metaProxyInput",
+   "rancher",
+   "vmwarevsphereCredentials"
   ],
   "env": [],
   "binaries": [],
@@ -472,7 +519,16 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
-   "metaProxyInput"
+   "alibabaCredentials",
+   "awsCredentials",
+   "azureCredentials",
+   "digitalOceanCredentials",
+   "googleCredentials",
+   "harvesterCredentials",
+   "linodeCredentials",
+   "metaProxyInput",
+   "rancher",
+   "vmwarevsphereCredentials"
   ],
   "env": [],
   "binaries": [],
@@ -511,8 +567,12 @@
    "oidc",
    "rancher.adminPassword"
   ],
-  "config_keys_via_helpers": [],
-  "env": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
+  "env": [
+   "RANCHER_CLIENT_DEBUG"
+  ],
   "binaries": [],
   "libs": [],
   "services": [],
@@ -559,7 +619,9 @@
    "oidc",
    "rancher.adminPassword"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -587,19 +649,29 @@
   "config_keys_direct": [
    "activeDirectoryAuthInput"
   ],
-  "config_keys_via_helpers": [],
-  "env": [],
+  "config_keys_via_helpers": [
+   "rancher",
+   "terraform",
+   "terratest"
+  ],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
    "Active Directory server",
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": true,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -640,7 +712,9 @@
   "config_keys_direct": [
    "activeDirectoryAuthInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -649,7 +723,9 @@
   ],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -704,7 +780,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -732,16 +810,24 @@
   "minimal_tags": "validation",
   "profile": "P3 + cloud infrastructure",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
-  "env": [],
+  "config_keys_via_helpers": [
+   "rancher",
+   "terraform",
+   "terratest"
+  ],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
    "Keycloak server (admin API)",
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
    "Keycloak server",
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": true,
   "cloud": true,
@@ -791,7 +877,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -819,16 +907,24 @@
   "minimal_tags": "validation",
   "profile": "P3 + cloud infrastructure",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
-  "env": [],
+  "config_keys_via_helpers": [
+   "rancher",
+   "terraform",
+   "terratest"
+  ],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
    "Keycloak server (admin API)",
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
    "Keycloak server",
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": true,
   "cloud": true,
@@ -877,7 +973,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -909,7 +1007,9 @@
   "config_keys_direct": [
    "openLdapAuthInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -939,19 +1039,29 @@
   "config_keys_direct": [
    "openLdapAuthInput"
   ],
-  "config_keys_via_helpers": [],
-  "env": [],
+  "config_keys_via_helpers": [
+   "rancher",
+   "terraform",
+   "terratest"
+  ],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
    "OpenLDAP server",
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": true,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -992,7 +1102,9 @@
   "config_keys_direct": [
    "openLdapAuthInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1001,7 +1113,9 @@
   ],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -1039,6 +1153,7 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
+   "rancher",
    "scimInput"
   ],
   "env": [],
@@ -1072,6 +1187,7 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
+   "rancher",
    "scimInput"
   ],
   "env": [],
@@ -1101,6 +1217,7 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
+   "rancher",
    "scimInput"
   ],
   "env": [],
@@ -1142,6 +1259,7 @@
    "openLdapAuthInput"
   ],
   "config_keys_via_helpers": [
+   "rancher",
    "scimInput"
   ],
   "env": [],
@@ -1174,6 +1292,7 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
+   "rancher",
    "scimInput"
   ],
   "env": [],
@@ -1309,9 +1428,12 @@
    "openLdapAuthInput"
   ],
   "config_keys_via_helpers": [
+   "rancher",
    "scimInput"
   ],
-  "env": [],
+  "env": [
+   "RANCHER_CLIENT_DEBUG"
+  ],
   "binaries": [],
   "libs": [],
   "services": [
@@ -1347,6 +1469,7 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
+   "rancher",
    "scimInput"
   ],
   "env": [],
@@ -1405,6 +1528,7 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
+   "rancher",
    "scimInput"
   ],
   "env": [],
@@ -1460,7 +1584,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1484,7 +1610,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1509,7 +1637,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1533,7 +1663,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1567,7 +1699,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -1610,7 +1744,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1667,7 +1803,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1703,7 +1841,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1731,7 +1871,9 @@
   "minimal_tags": "validation",
   "profile": "P0 Rancher only",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1761,7 +1903,9 @@
   "config_keys_direct": [
    "rancher.adminPassword"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1769,6 +1913,7 @@
   "needs_existing_cluster": false,
   "cloud": false,
   "state_changes": [
+   "toggles feature flags",
    "modifies Rancher settings"
   ],
   "defaults_files": [],
@@ -1793,7 +1938,9 @@
   "config_keys_direct": [
    "rancher.adminPassword"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1801,6 +1948,7 @@
   "needs_existing_cluster": false,
   "cloud": false,
   "state_changes": [
+   "toggles feature flags",
    "modifies Rancher settings"
   ],
   "defaults_files": [],
@@ -1829,7 +1977,9 @@
   "config_keys_direct": [
    "rancher.adminPassword"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1837,6 +1987,7 @@
   "needs_existing_cluster": false,
   "cloud": false,
   "state_changes": [
+   "toggles feature flags",
    "modifies Rancher settings"
   ],
   "defaults_files": [],
@@ -1868,7 +2019,9 @@
   "config_keys_direct": [
    "openLdapAuthInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1877,7 +2030,9 @@
   ],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -1930,7 +2085,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -1938,6 +2095,7 @@
   "needs_existing_cluster": true,
   "cloud": false,
   "state_changes": [
+   "toggles feature flags",
    "modifies Rancher settings"
   ],
   "defaults_files": [],
@@ -1972,17 +2130,18 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": true,
   "cloud": true,
@@ -2015,7 +2174,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -2049,7 +2208,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -2083,7 +2242,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -2128,7 +2287,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -2173,7 +2332,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -2218,7 +2377,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -2263,7 +2422,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -2305,7 +2464,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2331,7 +2492,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2357,7 +2520,9 @@
   "minimal_tags": "see expr",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2368,7 +2533,9 @@
   ],
   "needs_existing_cluster": false,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -2384,7 +2551,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2409,7 +2578,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2435,7 +2606,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2465,7 +2638,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2492,7 +2667,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2518,7 +2695,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2548,7 +2727,9 @@
   "config_keys_direct": [
    "monitoringTest"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2574,7 +2755,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2601,7 +2784,9 @@
   "minimal_tags": "(none)",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2629,7 +2814,9 @@
   "minimal_tags": "(none)",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2655,7 +2842,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2681,7 +2870,9 @@
   "minimal_tags": "validation",
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2714,7 +2905,8 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
-   "gitRepo"
+   "gitRepo",
+   "rancher"
   ],
   "env": [
    "APPCO_ACCESS_TOKEN",
@@ -2752,7 +2944,8 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -2767,7 +2960,9 @@
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -2785,20 +2980,25 @@
   ],
   "build_tags": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.9 && !2.10 && !2.11 && !2.12 && !2.13 && !2.14",
   "minimal_tags": "validation",
-  "profile": "P1 + existing cluster",
+  "profile": "P2 + extra config/service",
   "config_keys_direct": [
    "rancher"
   ],
   "config_keys_via_helpers": [],
   "env": [],
-  "binaries": [],
+  "binaries": [
+   "rancher",
+   "sh"
+  ],
   "libs": [
    "`rancher` CLI binary on PATH"
   ],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -2814,7 +3014,9 @@
   "minimal_tags": "validation",
   "profile": "P0 Rancher only",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -2838,7 +3040,9 @@
   "minimal_tags": "validation",
   "profile": "P0 Rancher only",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -2863,7 +3067,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -2897,7 +3101,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -2934,7 +3138,7 @@
    "capipnp",
    "clusterConfig",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
    "logging",
@@ -2967,7 +3171,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -3001,7 +3205,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -3038,7 +3242,7 @@
    "capipnp",
    "clusterConfig",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
    "logging",
@@ -3071,7 +3275,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -3115,7 +3319,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -3162,7 +3366,7 @@
    "capipnp",
    "clusterConfig",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
    "logging",
@@ -3209,7 +3413,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -3253,7 +3457,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -3300,7 +3504,7 @@
    "capipnp",
    "clusterConfig",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
    "logging",
@@ -3347,7 +3551,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -3381,7 +3585,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -3415,7 +3619,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -3459,7 +3663,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -3505,7 +3709,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -3549,7 +3753,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -3597,7 +3801,8 @@
    "provisioningInput"
   ],
   "config_keys_via_helpers": [
-   "gitRepo"
+   "gitRepo",
+   "rancher"
   ],
   "env": [],
   "binaries": [],
@@ -3623,7 +3828,8 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
-   "gitRepo"
+   "gitRepo",
+   "rancher"
   ],
   "env": [],
   "binaries": [],
@@ -3656,8 +3862,9 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "gitRepo",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -3672,7 +3879,9 @@
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -3693,13 +3902,21 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "corralConfigs",
+   "corralPackages",
+   "externalNodes",
    "gitRepo",
+   "rancher",
    "sshPath",
    "terraform"
   ],
   "env": [],
-  "binaries": [],
+  "binaries": [
+   "base64",
+   "corral",
+   "git",
+   "make"
+  ],
   "libs": [
    "corral binary + corral packages",
    "SSH to nodes"
@@ -3709,7 +3926,9 @@
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -3728,7 +3947,8 @@
    "provisioningInput"
   ],
   "config_keys_via_helpers": [
-   "gitRepo"
+   "gitRepo",
+   "rancher"
   ],
   "env": [],
   "binaries": [],
@@ -3756,7 +3976,9 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
-   "gitRepo"
+   "gitRepo",
+   "rancher",
+   "sshPath"
   ],
   "env": [],
   "binaries": [
@@ -3787,7 +4009,18 @@
   "config_keys_direct": [
    "provisioningInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "alibabaCredentials",
+   "awsCredentials",
+   "azureCredentials",
+   "digitalOceanCredentials",
+   "googleCredentials",
+   "harvester",
+   "harvesterCredentials",
+   "linodeCredentials",
+   "rancher",
+   "vmwarevsphereCredentials"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -3818,7 +4051,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -3851,7 +4085,8 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -3861,7 +4096,9 @@
   "services": [],
   "needs_existing_cluster": true,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/hostedtenant/rbac/defaults/aws.yaml"
   ],
@@ -3902,14 +4139,15 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [],
   "needs_existing_cluster": false,
@@ -3946,7 +4184,7 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -3994,7 +4232,7 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -4044,7 +4282,15 @@
    "awsCredentials"
   ],
   "config_keys_via_helpers": [
-   "longhorn"
+   "alibabaCredentials",
+   "azureCredentials",
+   "digitalOceanCredentials",
+   "googleCredentials",
+   "harvesterCredentials",
+   "linodeCredentials",
+   "longhorn",
+   "rancher",
+   "vmwarevsphereCredentials"
   ],
   "env": [],
   "binaries": [],
@@ -4074,7 +4320,8 @@
   "profile": "P2 + extra config/service",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
-   "longhorn"
+   "longhorn",
+   "rancher"
   ],
   "env": [],
   "binaries": [],
@@ -4108,7 +4355,8 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -4149,7 +4397,8 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -4182,7 +4431,8 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -4212,7 +4462,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -4240,7 +4492,7 @@
    "capipnp",
    "clusterConfig",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
    "logging",
@@ -4280,7 +4532,7 @@
    "capipnp",
    "clusterConfig",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
    "logging",
@@ -4317,7 +4569,9 @@
   "config_keys_direct": [
    "scalingInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -4361,7 +4615,9 @@
   "config_keys_direct": [
    "scalingInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -4405,7 +4661,9 @@
   "config_keys_direct": [
    "scalingInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -4452,7 +4710,7 @@
    "capipnp",
    "clusterConfig",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
    "logging",
@@ -4511,7 +4769,7 @@
    "capipnp",
    "clusterConfig",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
    "logging",
@@ -4569,7 +4827,8 @@
    "stackstateConfigs"
   ],
   "config_keys_via_helpers": [
-   "gitRepo"
+   "gitRepo",
+   "rancher"
   ],
   "env": [],
   "binaries": [],
@@ -4600,6 +4859,7 @@
   ],
   "config_keys_via_helpers": [
    "gitRepo",
+   "rancher",
    "rancher.adminPassword"
   ],
   "env": [],
@@ -4630,6 +4890,7 @@
   ],
   "config_keys_via_helpers": [
    "gitRepo",
+   "rancher",
    "rancher.adminPassword"
   ],
   "env": [],
@@ -4640,7 +4901,9 @@
   ],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -4657,7 +4920,9 @@
   "config_keys_direct": [
    "qaInfraAutomation"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [
    "KUBECONFIG"
   ],
@@ -4693,7 +4958,7 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "sshPath",
    "terraform"
   ],
@@ -4723,7 +4988,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -4771,7 +5037,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -4812,7 +5079,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -4852,7 +5121,9 @@
   "config_keys_direct": [
    "registryInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -4882,10 +5153,15 @@
   ],
   "build_tags": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8",
   "minimal_tags": "validation",
-  "profile": "P1 + existing cluster",
+  "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
-  "env": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
+  "env": [
+   "CATTLE_SYNC_ONLY_CHANGED_OBJECTS",
+   "DISABLE_PROTOBUF"
+  ],
   "binaries": [],
   "libs": [],
   "services": [],
@@ -4924,7 +5200,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -4961,10 +5239,15 @@
   ],
   "build_tags": "(validation || infra.any || cluster.any || extended) && !sanity && !stress && !2.8 && !2.9 && !2.10 && !2.11 && !2.12 && !2.13",
   "minimal_tags": "validation",
-  "profile": "P1 + existing cluster",
+  "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
-  "env": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
+  "env": [
+   "CATTLE_SYNC_ONLY_CHANGED_OBJECTS",
+   "DISABLE_PROTOBUF"
+  ],
   "binaries": [],
   "libs": [],
   "services": [],
@@ -4993,7 +5276,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -5026,7 +5311,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -5052,7 +5339,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -5082,7 +5371,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -5109,7 +5400,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -5138,21 +5431,29 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
    "AWS EC2 API (live AWS access)",
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/airgap/defaults/aws.yaml",
    "validation/provisioning/defaults/aws.yaml",
@@ -5191,21 +5492,29 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
    "AWS EC2 API (live AWS access)",
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/airgap/defaults/aws.yaml",
    "validation/provisioning/defaults/aws.yaml",
@@ -5244,21 +5553,29 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
    "AWS EC2 API (live AWS access)",
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/airgap/defaults/aws.yaml",
    "validation/provisioning/defaults/aws.yaml",
@@ -5297,21 +5614,29 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
    "AWS EC2 API (live AWS access)",
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/airgap/defaults/aws.yaml",
    "validation/provisioning/defaults/aws.yaml",
@@ -5349,20 +5674,28 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/airgap/defaults/aws.yaml",
    "validation/provisioning/defaults/aws.yaml",
@@ -5396,7 +5729,7 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "sshPath",
    "terraform"
@@ -5427,7 +5760,7 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "sshPath",
    "terraform"
@@ -5458,8 +5791,9 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -5486,7 +5820,7 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "sshPath",
    "terraform"
@@ -5517,7 +5851,7 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "sshPath",
    "terraform"
@@ -5548,8 +5882,9 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -5579,17 +5914,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -5629,17 +5966,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -5679,7 +6018,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -5725,17 +6065,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -5775,17 +6117,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -5825,7 +6169,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -5873,7 +6218,7 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "sshPath",
    "terraform"
   ],
@@ -5923,7 +6268,7 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "sshPath",
    "terraform"
   ],
@@ -5973,7 +6318,7 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "sshPath",
    "terraform"
   ],
@@ -6021,17 +6366,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -6071,17 +6418,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -6121,7 +6470,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -6167,17 +6517,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -6217,17 +6569,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -6267,7 +6621,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -6314,16 +6669,18 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -6363,17 +6720,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -6414,7 +6773,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -6461,7 +6821,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -6512,9 +6873,10 @@
    "azureMachineConfigs",
    "capipnp",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
+   "rancher",
    "sshPath",
    "terraform",
    "vmwarevsphereMachineConfigs"
@@ -6561,17 +6923,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -6612,7 +6976,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -6658,7 +7023,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -6702,12 +7068,20 @@
    "templateChart"
   ],
   "config_keys_via_helpers": [
+   "alibabaCredentials",
    "awsCredentials",
+   "azureCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "digitalOceanCredentials",
+   "externalNodes",
+   "googleCredentials",
+   "harvesterCredentials",
+   "linodeCredentials",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "vmwarevsphereCredentials"
   ],
   "env": [],
   "binaries": [],
@@ -6753,19 +7127,21 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation",
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)",
    "SSH keys / SSH to nodes",
    "SSH to nodes"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -6815,19 +7191,21 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation",
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)",
    "SSH keys / SSH to nodes",
    "SSH to nodes"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -6877,7 +7255,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -6935,7 +7314,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -6994,16 +7374,18 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -7045,16 +7427,18 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -7096,16 +7480,18 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -7147,16 +7533,18 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -7198,16 +7586,18 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -7249,16 +7639,18 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -7300,20 +7692,28 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/defaults/aws.yaml",
    "validation/provisioning/defaults/vsphere.yaml",
@@ -7355,20 +7755,28 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/defaults/aws.yaml",
    "validation/provisioning/defaults/vsphere.yaml",
@@ -7410,20 +7818,28 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/defaults/aws.yaml",
    "validation/provisioning/defaults/vsphere.yaml",
@@ -7466,21 +7882,29 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
    "AWS EC2 API (live AWS access)",
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/defaults/aws.yaml",
    "validation/provisioning/defaults/vsphere.yaml",
@@ -7522,20 +7946,28 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/defaults/aws.yaml",
    "validation/provisioning/defaults/vsphere.yaml",
@@ -7578,21 +8010,29 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
-  "env": [],
+  "env": [
+   "CLOUD_PROVIDER_VERSION",
+   "GOPATH",
+   "LOCALS_PROVIDER_VERSION"
+  ],
   "binaries": [],
   "libs": [
    "AWS EC2 API (live AWS access)",
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [
    "validation/provisioning/defaults/aws.yaml",
    "validation/provisioning/defaults/vsphere.yaml",
@@ -7630,16 +8070,18 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
-   "sshPath"
+   "externalNodes",
+   "rancher",
+   "sshPath",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -7680,7 +8122,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -7729,7 +8172,7 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "sshPath",
    "terraform"
   ],
@@ -7774,7 +8217,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -7820,17 +8264,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -7871,7 +8317,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -7918,7 +8365,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -7969,9 +8417,10 @@
    "azureMachineConfigs",
    "capipnp",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
    "harvesterMachineConfigs",
    "linodeMachineConfigs",
+   "rancher",
    "sshPath",
    "terraform",
    "vmwarevsphereMachineConfigs"
@@ -8018,17 +8467,19 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "terratest"
   ],
   "env": [],
   "binaries": [],
   "libs": [
-   "OpenTofu/Terraform via tfp-automation"
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)"
   ],
   "services": [
-   "OpenTofu/Terraform"
+   "Terraform"
   ],
   "needs_existing_cluster": false,
   "cloud": true,
@@ -8069,7 +8520,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -8117,7 +8569,8 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -8161,12 +8614,20 @@
    "templateChart"
   ],
   "config_keys_via_helpers": [
+   "alibabaCredentials",
    "awsCredentials",
+   "azureCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "digitalOceanCredentials",
+   "externalNodes",
+   "googleCredentials",
+   "harvesterCredentials",
+   "linodeCredentials",
+   "rancher",
    "sshPath",
-   "terraform"
+   "terraform",
+   "vmwarevsphereCredentials"
   ],
   "env": [],
   "binaries": [],
@@ -8206,7 +8667,9 @@
   "minimal_tags": "validation",
   "profile": "P0 Rancher only",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -8233,14 +8696,18 @@
   "config_keys_direct": [
    "rbacInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": false,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -8258,14 +8725,18 @@
   "config_keys_direct": [
    "rbacInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -8288,7 +8759,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8323,7 +8796,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8359,7 +8834,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8398,7 +8875,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8445,7 +8924,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8472,7 +8953,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8498,7 +8981,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8525,7 +9010,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8551,16 +9038,24 @@
    "clusterConfig"
   ],
   "config_keys_via_helpers": [
+   "alibabaCredentials",
    "awsCredentials",
    "awsMachineConfigs",
+   "azureCredentials",
    "azureMachineConfigs",
    "capipnp",
+   "digitalOceanCredentials",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
+   "googleCredentials",
+   "harvesterCredentials",
    "harvesterMachineConfigs",
+   "linodeCredentials",
    "linodeMachineConfigs",
+   "rancher",
    "sshPath",
    "terraform",
+   "vmwarevsphereCredentials",
    "vmwarevsphereMachineConfigs"
   ],
   "env": [],
@@ -8588,7 +9083,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8615,7 +9112,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -8644,14 +9143,18 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -8670,7 +9173,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -8704,16 +9209,24 @@
    "rancher.adminPassword"
   ],
   "config_keys_via_helpers": [
+   "alibabaCredentials",
    "awsCredentials",
    "awsMachineConfigs",
+   "azureCredentials",
    "azureMachineConfigs",
    "capipnp",
+   "digitalOceanCredentials",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
+   "googleCredentials",
+   "harvesterCredentials",
    "harvesterMachineConfigs",
+   "linodeCredentials",
    "linodeMachineConfigs",
+   "rancher",
    "sshPath",
    "terraform",
+   "vmwarevsphereCredentials",
    "vmwarevsphereMachineConfigs"
   ],
   "env": [],
@@ -8725,6 +9238,7 @@
   "needs_existing_cluster": true,
   "cloud": false,
   "state_changes": [
+   "toggles feature flags",
    "modifies Rancher settings"
   ],
   "defaults_files": [],
@@ -8745,14 +9259,18 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -8770,14 +9288,18 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -8802,16 +9324,24 @@
    "rancher.adminPassword"
   ],
   "config_keys_via_helpers": [
+   "alibabaCredentials",
    "awsCredentials",
    "awsMachineConfigs",
+   "azureCredentials",
    "azureMachineConfigs",
    "capipnp",
+   "digitalOceanCredentials",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
+   "googleCredentials",
+   "harvesterCredentials",
    "harvesterMachineConfigs",
+   "linodeCredentials",
    "linodeMachineConfigs",
+   "rancher",
    "sshPath",
    "terraform",
+   "vmwarevsphereCredentials",
    "vmwarevsphereMachineConfigs"
   ],
   "env": [],
@@ -8823,6 +9353,7 @@
   "needs_existing_cluster": true,
   "cloud": false,
   "state_changes": [
+   "toggles feature flags",
    "modifies Rancher settings"
   ],
   "defaults_files": [],
@@ -8842,14 +9373,18 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -8878,7 +9413,8 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -8890,7 +9426,9 @@
   "services": [],
   "needs_existing_cluster": true,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -8918,7 +9456,8 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -8930,7 +9469,9 @@
   "services": [],
   "needs_existing_cluster": true,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -8961,7 +9502,8 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -8973,7 +9515,9 @@
   "services": [],
   "needs_existing_cluster": true,
   "cloud": true,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -9001,7 +9545,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9031,16 +9577,24 @@
    "clusterConfig"
   ],
   "config_keys_via_helpers": [
+   "alibabaCredentials",
    "awsCredentials",
    "awsMachineConfigs",
+   "azureCredentials",
    "azureMachineConfigs",
    "capipnp",
+   "digitalOceanCredentials",
    "doMachineConfigs",
-   "externalNodeConfig",
+   "externalNodes",
+   "googleCredentials",
+   "harvesterCredentials",
    "harvesterMachineConfigs",
+   "linodeCredentials",
    "linodeMachineConfigs",
+   "rancher",
    "sshPath",
    "terraform",
+   "vmwarevsphereCredentials",
    "vmwarevsphereMachineConfigs"
   ],
   "env": [],
@@ -9089,7 +9643,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9115,7 +9671,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -9124,7 +9682,9 @@
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -9141,14 +9701,18 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -9166,7 +9730,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9189,14 +9755,18 @@
   "minimal_tags": "see expr",
   "profile": "P0 Rancher only",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": false,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -9216,7 +9786,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9239,14 +9811,18 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -9266,7 +9842,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9293,7 +9871,9 @@
   "config_keys_direct": [
    "registryInput"
   ],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9322,7 +9902,9 @@
   "services": [],
   "needs_existing_cluster": false,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -9337,7 +9919,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9363,7 +9947,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9389,7 +9975,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9415,7 +10003,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9441,7 +10031,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9467,7 +10059,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9493,7 +10087,8 @@
   "config_keys_via_helpers": [
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
+   "rancher",
    "sshPath",
    "terraform"
   ],
@@ -9550,7 +10145,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -9574,7 +10171,9 @@
   "minimal_tags": "see expr",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9596,7 +10195,9 @@
   "minimal_tags": "validation",
   "profile": "P0 Rancher only",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -9622,7 +10223,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -9659,7 +10260,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -9696,7 +10297,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -9751,7 +10352,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -9804,7 +10405,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -9857,7 +10458,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -9912,7 +10513,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -9965,7 +10566,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10020,7 +10621,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10122,7 +10723,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10175,7 +10776,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10231,7 +10832,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10286,7 +10887,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10339,7 +10940,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10392,7 +10993,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10447,7 +11048,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10500,7 +11101,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10555,7 +11156,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10610,7 +11211,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10712,7 +11313,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10765,7 +11366,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "snapshotInput",
@@ -10819,9 +11420,17 @@
   "minimal_tags": "validation",
   "profile": "P3 + cloud infrastructure",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "corralConfigs",
+   "corralPackages"
+  ],
   "env": [],
-  "binaries": [],
+  "binaries": [
+   "base64",
+   "corral",
+   "git",
+   "make"
+  ],
   "libs": [
    "corral binary + corral packages"
   ],
@@ -10873,7 +11482,9 @@
   "minimal_tags": "(none)",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -10895,7 +11506,9 @@
   "minimal_tags": "(none)",
   "profile": "P0 Rancher only",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -10917,7 +11530,9 @@
   "minimal_tags": "(none)",
   "profile": "P0 Rancher only",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -10939,14 +11554,18 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -10960,16 +11579,22 @@
   ],
   "build_tags": "!pit.daily && !pit.weekly && !pit.event && !pit.harvester.daily && !pit.elemental",
   "minimal_tags": "(none)",
-  "profile": "P0 Rancher only",
+  "profile": "P2 + extra config/service",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
-  "env": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
+  "env": [
+   "RANCHER_CLIENT_DEBUG"
+  ],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": false,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -10985,14 +11610,18 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -11007,7 +11636,9 @@
   "minimal_tags": "(none)",
   "profile": "P0 Rancher only",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [],
@@ -11038,16 +11669,17 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "sshPath",
    "terraform",
+   "terratest",
    "upgradeInput"
   ],
   "env": [],
   "binaries": [],
   "libs": [
    "AWS EC2 API (live AWS access)",
-   "OpenTofu/Terraform via tfp-automation",
+   "Terraform via tfp-automation (terratest runs the `terraform` binary)",
    "kubectl exec in cluster"
   ],
   "services": [],
@@ -11089,7 +11721,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -11119,7 +11751,7 @@
    "awsCredentials",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -11150,7 +11782,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -11196,6 +11828,7 @@
   "profile": "P3 + cloud infrastructure",
   "config_keys_direct": [],
   "config_keys_via_helpers": [
+   "rancher",
    "upgradeInput"
   ],
   "env": [],
@@ -11245,7 +11878,7 @@
   "config_keys_via_helpers": [
    "awsCredentials",
    "capipnp",
-   "externalNodeConfig",
+   "externalNodes",
    "sshPath",
    "terraform"
   ],
@@ -11294,7 +11927,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -11343,7 +11976,7 @@
    "awsEC2Configs",
    "capipnp",
    "clusterConfig",
-   "externalNodeConfig",
+   "externalNodes",
    "logging",
    "rancher",
    "sshPath",
@@ -11389,7 +12022,9 @@
   "minimal_tags": "validation",
   "profile": "P1 + existing cluster",
   "config_keys_direct": [],
-  "config_keys_via_helpers": [],
+  "config_keys_via_helpers": [
+   "rancher"
+  ],
   "env": [],
   "binaries": [],
   "libs": [
@@ -11398,7 +12033,9 @@
   "services": [],
   "needs_existing_cluster": true,
   "cloud": false,
-  "state_changes": [],
+  "state_changes": [
+   "toggles feature flags"
+  ],
   "defaults_files": [],
   "defaults_required": [],
   "readme_required": []
@@ -11420,7 +12057,8 @@
    "workloadConfigs"
   ],
   "config_keys_via_helpers": [
-   "awsCredentials"
+   "awsCredentials",
+   "rancher"
   ],
   "env": [],
   "binaries": [],
