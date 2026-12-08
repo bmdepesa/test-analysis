@@ -24,3 +24,16 @@ Scope: `rancher/` (server source) vs. the end-to-end tests in `tests/` (live-env
 - Build tags decide which tests run in a given CI job. Version gates such as `!2.12` are recorded per file.
 
 Regenerate: `python3 test-analysis/scripts/build_analysis.py <repo-root> test-analysis`.
+
+## Test run requirements
+
+| File | Purpose |
+|---|---|
+| `test-run-requirements.md/.json` | Inputs, config keys, env vars, tools, services, build tags and defaults each backend e2e test in `tests/` needs, with run profiles P0–P3 and a per-package listing |
+
+Regenerate (read-only analysis, nothing in `tests/` or `rancher/` is modified):
+
+```bash
+python3 test-analysis/scripts/extract_requirements.py . /tmp/requirements_raw.json
+python3 test-analysis/scripts/build_requirements_md.py . /tmp/requirements_raw.json test-analysis
+```
